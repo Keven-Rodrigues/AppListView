@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppListView.MainPage">
+
+    <StackLayout Padding="10">
+        <StackLayout>
+            <Label Text="Nome"/>
+            <Entry x:Name="txtNome"
+                   Placeholder="Keven R."
+                   ClearButtonVisibility="WhileEditing"/>
+            <StackLayout Padding="5"/>
+
+            <Label Text="CPF:"/>
+            <Entry x:Name="txtCPF"
+                   Placeholder="000.000.000-00"
+                   ClearButtonVisibility="WhileEditing"/>
+            <StackLayout Padding="5"/>
+
+            <Button Text="Adicionar a Lista"
+                    FontSize="20"
+                    TextColor="White"
+                    BackgroundColor="DarkSlateGray"
+                    Clicked="btnAdicionar_Clicked"/>
+            <StackLayout Padding="5"/>  
+            
+
+
+
+        </StackLayout>
+
+        <!--Lista de Dados-->
+        
+        <StackLayout>
+            <ListView x:Name="LsvDados">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <!-- Aqui dentro é como sera exibido-->
+                            <!--config da aparencia na lista-->
+
+                            <Frame CornerRadius="10"
+                                   Padding="10"
+                                   Margin="5"
+                                   BackgroundColor="#414142">
+                                
+                                <StackLayout>
+                                    
+                                    <!--O binding serve pra vincular a propriedade
+                                    de maneira dinamoca  ao c# 
+                                    oss: os nomes precisam estar identicas 
+                                    qualquer diferenca perdera o vinculp-->
+                                    
+                                    <Label Text="{Binding Nome}"
+                                           FontSize="20"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="{Binding CPF}"/>
+
+                                </StackLayout>
+                                
+                            </Frame>
+
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+               
+            </ListView>
+        </StackLayout>
+    </StackLayout>
+
+</ContentPage>
